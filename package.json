@@ -9,7 +9,8 @@
     "dev": "vite",
     "build": "vite build",
     "start": "electron .",
-    "dist": "npm run build && electron-builder --win nsis"
+    "dist": "npm run build && electron-builder --win nsis --publish never",
+    "dist:dir": "npm run build && electron-builder --dir --publish never"
   },
   "dependencies": {
     "lucide-react": "^0.468.0",
@@ -23,15 +24,30 @@
     "@vitejs/plugin-react": "^4.3.4",
     "electron": "^34.1.1",
     "electron-builder": "^25.1.8",
-    "vite": "^6.0.7",
-    "typescript": "^5.7.3"
+    "vite": "^6.0.7"
   },
   "build": {
     "appId": "com.pianomotion.studio",
     "productName": "PianoMotion Studio",
-    "directories": { "output": "release" },
-    "files": ["dist/**/*", "electron/**/*", "package.json"],
-    "win": { "target": [{ "target": "nsis", "arch": ["x64"] }] },
+    "directories": {
+      "output": "release"
+    },
+    "files": [
+      "dist/**/*",
+      "electron/**/*",
+      "package.json"
+    ],
+    "win": {
+      "target": [
+        {
+          "target": "nsis",
+          "arch": [
+            "x64"
+          ]
+        }
+      ],
+      "signAndEditExecutable": false
+    },
     "nsis": {
       "oneClick": false,
       "allowToChangeInstallationDirectory": true,

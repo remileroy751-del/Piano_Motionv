@@ -76,6 +76,15 @@ git push origin v0.1.0
 - Rendu MP4 hors-ligne avec FFmpeg, formats 9:16 et 16:9 réellement configurés.
 - Presets de matériaux, éclairage, caméra et qualité.
 
+## Correctif v0.1.1
+
+- Ajout de `package-lock.json` (requis par `actions/setup-node` avec `cache: npm`, cause de l'échec « Dependencies lock file is not found »).
+- Le workflow utilise `npm ci` (installation reproductible).
+- `--publish never` ajouté à electron-builder (évite une erreur de jeton lors d'un push de tag).
+- Suppression de la dépendance `typescript`, inutilisée.
+
+**Important :** le dossier caché `.github/` doit être poussé sur GitHub (avec `git add .`, pas par glisser-déposer web, qui l'ignore parfois).
+
 ## Dépannage
 
 Si GitHub Actions échoue, ouvre le job et copie les premières lignes rouges de l'étape en erreur. Ne supprime pas les fichiers de configuration du workflow.

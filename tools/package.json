@@ -1,0 +1,7 @@
+{
+  "name": "pianomotion-tools",
+  "private": true,
+  "type": "module",
+  "description": "Outils de test (non inclus dans l'application). npm install ici pour tester le rendu hors Electron.",
+  "dependencies": { "@napi-rs/canvas": "^0.1.65" }
+}

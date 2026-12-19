@@ -1,7 +1,7 @@
 {
   "name": "pianomotion-studio",
-  "version": "0.1.0",
-  "description": "Desktop music visualization studio for piano and marble-style animations",
+  "version": "0.2.0",
+  "description": "Studio de création de vidéos musicales : audio vers MIDI vers vidéo verticale prête à publier",
   "main": "electron/main.cjs",
   "author": "PianoMotion Studio",
   "license": "MIT",
@@ -10,13 +10,17 @@
     "build": "vite build",
     "start": "electron .",
     "dist": "npm run build && electron-builder --win nsis --publish never",
-    "dist:dir": "npm run build && electron-builder --dir --publish never"
+    "dist:dir": "npm run build && electron-builder --dir --publish never",
+    "test": "node tools/test-core.mjs"
   },
   "dependencies": {
+    "@fontsource/cinzel": "^5.1.1",
+    "@fontsource/cormorant-garamond": "^5.1.1",
+    "@fontsource/pinyon-script": "^5.1.1",
+    "@spotify/basic-pitch": "^1.0.1",
+    "@tensorflow/tfjs": "^4.22.0",
+    "ffmpeg-static": "^5.2.0",
     "lucide-react": "^0.468.0",
-    "three": "^0.172.0",
-    "tone": "^15.1.22",
-    "wavesurfer.js": "^7.8.14",
     "react": "^18.3.1",
     "react-dom": "^18.3.1"
   },
@@ -36,6 +40,9 @@
       "dist/**/*",
       "electron/**/*",
       "package.json"
+    ],
+    "asarUnpack": [
+      "node_modules/ffmpeg-static/**/*"
     ],
     "win": {
       "target": [

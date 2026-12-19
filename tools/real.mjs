@@ -1,0 +1,16 @@
+import { spawnSync } from "node:child_process"; import http from "node:http"; import fs from "node:fs"; import path from "node:path";
+import ffmpegPath from "ffmpeg-static";
+import { runModel, pickBackend, extractNotes, cleanNotes } from "../src/core/transcribe.js";
+const raw = spawnSync(ffmpegPath, ["-v","error","-i","/home/claude/ref/ref.mp4","-vn","-ac","1","-ar","22050","-f","f32le","-"],{maxBuffer:1<<30});
+const s = new Float32Array(raw.stdout.buffer, raw.stdout.byteOffset, raw.stdout.length/4);
+const dir="public/basic-pitch-model"; const srv=http.createServer((q,r)=>r.end(fs.readFileSync(path.join(dir,q.url)))); await new Promise(o=>srv.listen(0,o));
+await pickBackend(); const out=await runModel(s,`http://127.0.0.1:${srv.address().port}/model.json`);
+fs.writeFileSync("/home/claude/lab/real_out.json", JSON.stringify({frames:out.frames,onsets:out.onsets}));
+const raw1=extractNotes(out); const notes=cleanNotes(raw1);
+console.log("brut",raw1.length,"nettoyé",notes.length);
+const names=["Do","Do#","Ré","Ré#","Mi","Fa","Fa#","Sol","Sol#","La","La#","Si"]; const h=Array(12).fill(0); notes.forEach(n=>h[n.pitch%12]++);
+console.log("classes de hauteur:",h.map((c,i)=>`${names[i]}:${c}`).join(" "));
+console.log("tessiture:",Math.min(...notes.map(n=>n.pitch)),"-",Math.max(...notes.map(n=>n.pitch)));
+fs.writeFileSync("/home/claude/lab/real_notes.json",JSON.stringify(notes));
+console.log(notes.slice(0,16).map(n=>`${names[n.pitch%12]}${Math.floor(n.pitch/12)-1}@${n.start.toFixed(2)}`).join(" "));
+process.exit(0);

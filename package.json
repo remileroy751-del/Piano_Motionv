@@ -1,0 +1,42 @@
+{
+  "name": "pianomotion-studio",
+  "version": "0.1.0",
+  "description": "Desktop music visualization studio for piano and marble-style animations",
+  "main": "electron/main.cjs",
+  "author": "PianoMotion Studio",
+  "license": "MIT",
+  "scripts": {
+    "dev": "vite",
+    "build": "vite build",
+    "start": "electron .",
+    "dist": "npm run build && electron-builder --win nsis"
+  },
+  "dependencies": {
+    "lucide-react": "^0.468.0",
+    "three": "^0.172.0",
+    "tone": "^15.1.22",
+    "wavesurfer.js": "^7.8.14",
+    "react": "^18.3.1",
+    "react-dom": "^18.3.1"
+  },
+  "devDependencies": {
+    "@vitejs/plugin-react": "^4.3.4",
+    "electron": "^34.1.1",
+    "electron-builder": "^25.1.8",
+    "vite": "^6.0.7",
+    "typescript": "^5.7.3"
+  },
+  "build": {
+    "appId": "com.pianomotion.studio",
+    "productName": "PianoMotion Studio",
+    "directories": { "output": "release" },
+    "files": ["dist/**/*", "electron/**/*", "package.json"],
+    "win": { "target": [{ "target": "nsis", "arch": ["x64"] }] },
+    "nsis": {
+      "oneClick": false,
+      "allowToChangeInstallationDirectory": true,
+      "createDesktopShortcut": true,
+      "createStartMenuShortcut": true
+    }
+  }
+}
